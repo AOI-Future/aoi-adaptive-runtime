@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.aoifuture.aar-gateway</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{VENV_PYTHON}}</string>
+    <string>-m</string>
+    <string>aar.cli</string>
+    <string>serve</string>
+    <string>--managed-kapitsa</string>
+    <string>--dflash</string>
+    <string>none</string>
+    <string>--host</string>
+    <string>127.0.0.1</string>
+    <string>--port</string>
+    <string>18090</string>
+    <string>--context</string>
+    <string>65536</string>
+    <string>--idle-unload</string>
+    <string>10</string>
+    <string>--request-timeout</string>
+    <string>180</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>{{REPO_DIR}}</string>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>AAR_EVAL_ROOT</key>
+    <string>/Volumes/SSD480/aar-eval</string>
+    <key>HF_HOME</key>
+    <string>/Volumes/SSD480/aar-eval/hf-cache</string>
+    <key>KAPITSA_HOME</key>
+    <string>/Volumes/SSD480/aar-eval/kapitsa-home</string>
+    <key>UV_CACHE_DIR</key>
+    <string>/Volumes/SSD480/aar-eval/uv-cache</string>
+    <key>AAR_DB_PATH</key>
+    <string>{{HOME}}/Library/Application Support/aoi-adaptive-runtime/aar_context.db</string>
+    <key>AAR_CONTEXT_DB_PATH</key>
+    <string>{{HOME}}/Library/Application Support/aoi-adaptive-runtime/aar_context.db</string>
+    <key>AAR_KAPITSA_LOG_PATH</key>
+    <string>{{HOME}}/Library/Logs/com.aoifuture.aar-kapitsa.log</string>
+    <key>AAR_TIER1_CONTEXT_TOKENS</key>
+    <string>65536</string>
+    <key>AAR_TIER1_IDLE_UNLOAD_MIN</key>
+    <string>10</string>
+    <key>AAR_REQUEST_TIMEOUT_SEC</key>
+    <string>180</string>
+    <!-- Optional ADR-001 Option C Tier-2 Remote Peer (populated by scripts/install-launchd.sh when configured) -->
+    <!-- Supported keys: AAR_TIER2_REMOTE_BASE_URL, AAR_TIER2_REMOTE_MODEL, AAR_TIER2_REMOTE_API_KEY_FILE, AAR_TIER2_REMOTE_THINKING_MODE, AAR_AUTO_ESCALATE_DEEP_REASONING -->
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:{{HOME}}/.local/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>{{HOME}}/Library/Logs/com.aoifuture.aar-gateway.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>{{HOME}}/Library/Logs/com.aoifuture.aar-gateway.err.log</string>
+</dict>
+</plist>
